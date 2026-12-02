@@ -1,0 +1,48 @@
+OFFLINE SSD PURCHASE TESTER — PARKING LOT QUICK GUIDE
+=====================================================
+
+BEFORE YOU LEAVE HOME
+- Bring a known-good 10 Gbps USB-C data cable (do NOT rely only on a phone charging cable).
+- Make sure the MacBook has enough battery.
+- Everything is pre-installed locally; NO internet connection is needed.
+
+AT THE MEETING (2-4 MINUTES)
+1. Plug the Samsung T7 Shield directly into a USB-C port on the MacBook Pro.
+2. If macOS pops up "Allow accessory to connect?", click Allow.
+3. Double-click "SSD Purchase Tester.command" on the Desktop.
+4. Confirm the detected external drive (press y + Enter).
+5. Approve temporary test-file creation (press y + Enter).
+   - Writes 12 GiB of pseudorandom data into a unique temporary folder,
+     reads and verifies every byte with CRC32C + wrap-around check,
+     then deletes only its own temporary files.
+   - Never formats, erases, or inspects existing files.
+   - Press Ctrl+C at any time to cancel and clean up.
+6. Read the final recommendation:
+   - GREEN:  Basic purchase checks passed (identity, ~2 TB / 1.82 TiB capacity,
+             10 Gb/s link, expected speeds, 100% data integrity, zero errors).
+   - YELLOW: Inconclusive or needs investigation (e.g., slow cable / USB 2.0
+             480 Mb/s link, lower-than-expected speed, non-T7 USB identity, or
+             reduced test size). Try another USB-C cable/port and re-run.
+   - RED:    Serious problem (data corruption, I/O error, disconnect, wrong
+             capacity for 2 TB, or extreme slowdown on a 10 Gb/s link).
+             Do NOT buy without resolving it.
+7. Eject the SSD safely in Finder before unplugging.
+
+WHAT TO EXPECT ABOUT SMART ON MACOS
+- macOS does not natively expose NVMe SMART over USB for the Samsung T7 Shield.
+- Seeing "SMART: UNAVAILABLE" is normal on macOS and does NOT mean the drive
+  is defective — it DOES mean the seller's "0 hours / 0 GB written" claim
+  cannot be independently verified on this MacBook.
+
+EXPECTED SAMSUNG T7 SHIELD 2 TB SPECS
+- USB Identity:   Samsung (VID 0x04e8), PSSD T7 Shield (PID 0x61fb)
+- Capacity:       ~2.00 TB decimal (~1.82 TiB binary)
+- USB Link:       10 Gb/s (USB 3.2 Gen 2)
+- Typical Speeds: ~700-1,050 MB/s read, ~700-1,000 MB/s write
+- Physical check: Compare serial number on the casing/box with the report.
+
+REPORTS & POST-PURCHASE FULL-CAPACITY CHECK
+- Every run saves a timestamped report in the local reports/ folder.
+- After buying the SSD (at home, ~1.5-3 hours on an empty drive), you can run
+  "SSD Full Capacity Test (F3).command" to verify the entire 2 TB flash
+  capacity with f3write / f3read.
